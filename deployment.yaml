@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: securing-web
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: securing-web
+  template:
+    metadata:
+      labels:
+        app: securing-web
+    spec:
+      containers:
+        - name: securing-web
+          image: minhduc857/securing-web:latest   # Image CI build ra
+          ports:
+            - containerPort: 8080
